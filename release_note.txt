@@ -1,3 +1,4 @@
-- chore(Release): v0.10.0 (Pasan Eramusugoda)
-- feat(BackgroundProgress): Add direct busy state control (Pasan Eramusugoda)
+- fix(UI): fix NotificationIcon leak, BackgroundProgress, StreamWidget, AnimatedText, and CCLFilledInputBorder (Pasan Eramusugoda)
+- fix(UI): fix screen fractions, configurator recursion, settings equality, and drop responsive_builder (Pasan Eramusugoda)
+- build(Deps): upgrade dependencies and bump to v0.11.0 (Pasan Eramusugoda)
 - docs(Release): Updates (Pasan Eramusugoda)

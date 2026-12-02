@@ -1,4 +1,21 @@
 
+<a name="v0.11.0"></a>
+## [v0.11.0](https://github.com/CeylonCodeLabs/ccl_packages/compare/v0.10.0...v0.11.0) (2026-12-02)
+
+### Build
+
+* **Deps:** upgrade dependencies and bump to v0.11.0
+
+### Docs
+
+* **Release:** Updates
+
+### Fix
+
+* **UI:** fix NotificationIcon leak, BackgroundProgress, StreamWidget, AnimatedText, and CCLFilledInputBorder
+* **UI:** fix screen fractions, configurator recursion, settings equality, and drop responsive_builder
+
+
 <a name="v0.10.0"></a>
 ## [v0.10.0](https://github.com/CeylonCodeLabs/ccl_packages/compare/v0.9.1...v0.10.0) (2025-08-15)
 
