@@ -90,6 +90,9 @@ class StreamWidget<T> extends StatelessWidget {
                       ),
                     );
         }
+        if (snapshot.hasData) {
+          return done(snapshot.data);
+        }
         switch (snapshot.connectionState) {
           case ConnectionState.none:
           case ConnectionState.waiting:

@@ -9,12 +9,12 @@ class NotificationIconModel extends BaseViewModel {
 
   final OnTapNotificationIcon? _onTapNotificationIcon;
 
+  StreamSubscription<int>? _subscription;
   bool _hasNotification = false;
 
   NotificationIconModel(this._onTapNotificationIcon) {
-    _notificationService.notificationCount.listen((count) {
+    _subscription = _notificationService.notificationCount.listen((count) {
       hasNotification = count > 0;
-      notifyListeners();
     });
   }
 
@@ -32,4 +32,10 @@ class NotificationIconModel extends BaseViewModel {
 
   void onTapNotificationIcon(BuildContext context) =>
       _onTapNotificationIcon?.call(context);
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
 }

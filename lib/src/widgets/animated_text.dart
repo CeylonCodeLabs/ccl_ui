@@ -85,10 +85,13 @@ class AnimatedText extends StatelessWidget {
           );
         }
       },
-      child: Text(
-        text,
+      child: Align(
+        alignment: textAlign,
         key: ValueKey<String>(text),
-        style: style,
+        child: Text(
+          text,
+          style: style,
+        ),
       ),
     );
   }

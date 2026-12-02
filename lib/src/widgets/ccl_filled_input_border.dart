@@ -67,7 +67,10 @@ class CCLFilledInputBorder extends InputBorder {
 
   @override
   CCLFilledInputBorder scale(double t) {
-    return CCLFilledInputBorder(borderSide: borderSide.scale(t));
+    return CCLFilledInputBorder(
+      borderSide: borderSide.scale(t),
+      borderRadius: borderRadius * t,
+    );
   }
 
   @override
@@ -127,9 +130,11 @@ class CCLFilledInputBorder extends InputBorder {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
-    return other is InputBorder && other.borderSide == borderSide;
+    return other is CCLFilledInputBorder &&
+        other.borderSide == borderSide &&
+        other.borderRadius == borderRadius;
   }
 
   @override
-  int get hashCode => borderSide.hashCode;
+  int get hashCode => Object.hash(borderSide, borderRadius);
 }
