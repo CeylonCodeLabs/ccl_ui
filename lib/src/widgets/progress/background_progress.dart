@@ -10,7 +10,12 @@ import '../../ui.dart';
 ///
 /// This widget provides a convenient way to display a progress indicator while an asynchronous operation is in progress.
 /// It overlays the progress indicator on top of the provided [child] widget.
-/// The visibility of the progress indicator is controlled by the `isBusy` state of the provided ViewModel.
+///
+/// The visibility of the progress indicator can be controlled in multiple ways:
+/// 1.  By the `isBusy` state of the provided ViewModel (if no [busyObject] or [busy] flag is set).
+/// 2.  By a specific busy state within the ViewModel, using the [busyObject] property.
+/// 3.  Directly, by providing a boolean value to the [busy] property. The [busy]
+///     property takes precedence if provided.
 ///
 /// **Configuration:**
 ///
@@ -51,7 +56,7 @@ import '../../ui.dart';
 ///   blurBackground: true, // Uses the provided value, but deprecated
 /// )
 /// ```
-class BackgroundProgress<T extends BaseViewModel> extends ViewModelWidget<T> {
+class BackgroundProgress<T extends BaseViewModel> extends StatelessWidget {
   /// The widget to be displayed behind the progress indicator.
   final Widget child;
 
@@ -66,6 +71,15 @@ class BackgroundProgress<T extends BaseViewModel> extends ViewModelWidget<T> {
   /// An optional message style to display below the progress indicator.
   /// If provided, this will override `settings.messageStyle`.
   final TextStyle? messageStyle;
+
+  /// An optional boolean flag to directly control the busy state.
+  /// If provided, this takes precedence over the ViewModel's busy state.
+  final bool? busy;
+
+  /// An optional object to listen to for busy state.
+  /// If provided, the progress indicator will only be shown when the ViewModel is busy with this specific object.
+  /// If null, the progress indicator will be shown whenever the ViewModel's `isBusy` property is true.
+  final Object? busyObject;
 
   /// **Deprecated:** Whether to blur the background while the progress indicator is shown.
   /// Use `settings.blurBackground` instead.
@@ -91,76 +105,100 @@ class BackgroundProgress<T extends BaseViewModel> extends ViewModelWidget<T> {
     this.blurBackground,
     this.progressIndicator,
     this.isChildVisibleWhileBusy,
+    this.busyObject,
+    this.busy,
   });
 
   @override
-  Widget build(BuildContext context, T viewModel) {
+  Widget build(BuildContext context) {
+    if (busy != null) {
+      return _buildOverlay(context, busy!);
+    }
+    return _ViewModelBusyBridge<T>(
+      busyObject: busyObject,
+      builder: (context, isBusy) => _buildOverlay(context, isBusy),
+    );
+  }
+
+  Widget _buildOverlay(BuildContext context, bool isBusy) {
     final defaultSettings =
         CCLUiConfigurator.maybeOfBackgroundProgress(context) ??
             BackgroundProgressSettings.defaultSettings(context);
 
-    final effectiveSettings = settings ??
-        BackgroundProgressSettings(
-          messageStyle: messageStyle ?? defaultSettings.messageStyle,
-          blurBackground: blurBackground ?? defaultSettings.blurBackground,
-          progressIndicator:
-              progressIndicator ?? defaultSettings.progressIndicator,
-          isChildVisibleWhileBusy: isChildVisibleWhileBusy ??
-              defaultSettings.isChildVisibleWhileBusy,
-          backgroundColor: defaultSettings.backgroundColor ??
-              context.colors.primaryContainer.withValues(alpha: 0.5),
-        );
+    final effectiveSettings = (settings ?? defaultSettings).copyWith(
+      messageStyle: messageStyle,
+      blurBackground: settings == null ? blurBackground : null,
+      progressIndicator: settings == null ? progressIndicator : null,
+      isChildVisibleWhileBusy:
+          settings == null ? isChildVisibleWhileBusy : null,
+    );
 
-    final progressIndicatorWidget = progressIndicator ??
-        effectiveSettings.progressIndicator ??
+    final progressIndicatorWidget = effectiveSettings.progressIndicator ??
+        progressIndicator ??
         const CircularProgressIndicator(strokeWidth: 3.0);
 
     final progressWidget = Container(
       decoration: BoxDecoration(
         color: effectiveSettings.backgroundColor,
+        gradient: effectiveSettings.backgroundGradient,
       ),
       child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            progressIndicatorWidget,
-            if (message.isNotNullAndNotEmpty) ...[
-              verticalSpaceLight,
-              Text(
-                message!,
-                style: effectiveSettings.messageStyle,
-              ),
+        child: OverflowBox(
+          minHeight: 0,
+          maxHeight: double.infinity,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              progressIndicatorWidget,
+              if (message.isNotNullAndNotEmpty) ...[
+                verticalSpaceLight,
+                Text(
+                  message!,
+                  style: effectiveSettings.messageStyle,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 2000),
-      child: Stack(
-        children: [
-          if (!viewModel.isBusy ||
-              effectiveSettings.isChildVisibleWhileBusy) ...[
-            child,
-          ],
-          if (viewModel.isBusy) ...[
-            Positioned.fill(
-              child: AnimatedOpacity(
-                opacity: viewModel.isBusy ? 1 : 0,
-                duration: const Duration(milliseconds: 2000),
-                child: effectiveSettings.blurBackground
-                    ? BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-                        child: progressWidget,
-                      )
-                    : progressWidget,
-              ),
-            ),
-          ],
-        ],
-      ),
+    final backgroundBlurFilter = effectiveSettings.backgroundBlurFilter ??
+        ImageFilter.blur(sigmaX: 5, sigmaY: 5);
+
+    return Stack(
+      children: [
+        if (!isBusy || effectiveSettings.isChildVisibleWhileBusy) child,
+        if (isBusy)
+          Positioned.fill(
+            child: effectiveSettings.blurBackground
+                ? ClipRect(
+                    child: BackdropFilter(
+                      filter: backgroundBlurFilter,
+                      child: progressWidget,
+                    ),
+                  )
+                : progressWidget,
+          ),
+      ],
     );
+  }
+}
+
+class _ViewModelBusyBridge<T extends BaseViewModel> extends ViewModelWidget<T> {
+  final Object? busyObject;
+  final Widget Function(BuildContext context, bool isBusy) builder;
+
+  const _ViewModelBusyBridge({
+    required this.busyObject,
+    required this.builder,
+  });
+
+  @override
+  Widget build(BuildContext context, T viewModel) {
+    final isBusy =
+        busyObject == null ? viewModel.isBusy : viewModel.busy(busyObject);
+    return builder(context, isBusy);
   }
 }

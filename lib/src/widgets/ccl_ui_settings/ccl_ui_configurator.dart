@@ -1,11 +1,13 @@
+import 'dart:ui';
+
 import 'package:ccl_ui/ccl_ui.dart';
 import 'package:flutter/material.dart';
 
 part 'ccl_ui_settings_provider.dart';
-
 part 'settings/background_progress_settings.dart';
-
 part 'settings/ccl_ui_settings.dart';
+part 'settings/empty_widget_settings.dart';
+part 'settings/general_settings.dart';
 
 /// Configures and provides access to [CCLUiSettings] for its descendants.
 ///
@@ -80,6 +82,22 @@ class CCLUiConfigurator extends StatelessWidget {
   static CCLUiSettings of(BuildContext context) =>
       _CCLUiSettingsProvider.of(context);
 
+  /// Retrieves the [GeneralSettings] from the nearest ancestor
+  /// `CCLUiConfigurator`.
+  ///
+  /// Returns `null` if no `CCLUiConfigurator` is found or if the settings
+  /// do not contain `generalSettings`.
+  static GeneralSettings? maybeOfGeneral(BuildContext context) =>
+      _CCLUiSettingsProvider.maybeOfGeneral(context);
+
+  /// Retrieves the [GeneralSettings] from the nearest ancestor
+  /// `CCLUiConfigurator`.
+  ///
+  /// Throws a [FlutterError] if no `CCLUiConfigurator` is found or if the
+  /// settings do not contain `generalSettings`.
+  static GeneralSettings ofGeneral(BuildContext context) =>
+      _CCLUiSettingsProvider.ofGeneral(context);
+
   /// Retrieves the [BackgroundProgressSettings] from the nearest ancestor
   /// `CCLUiConfigurator`.
   ///
@@ -97,4 +115,20 @@ class CCLUiConfigurator extends StatelessWidget {
   static BackgroundProgressSettings ofBackgroundProgress(
           BuildContext context) =>
       _CCLUiSettingsProvider.ofBackgroundProgress(context);
+
+  /// Retrieves the [EmptyWidgetSettings] from the nearest ancestor
+  /// `CCLUiConfigurator`.
+  ///
+  /// Returns `null` if no `CCLUiConfigurator` is found or if the settings
+  /// do not contain `emptyWidgetSettings`.
+  static EmptyWidgetSettings? maybeOfEmptyWidget(BuildContext context) =>
+      _CCLUiSettingsProvider.maybeOfEmptyWidget(context);
+
+  /// Retrieves the [EmptyWidgetSettings] from the nearest ancestor
+  /// `CCLUiConfigurator`.
+  ///
+  /// Throws a [FlutterError] if no `CCLUiConfigurator` is found or if the
+  /// settings do not contain `emptyWidgetSettings`.
+  static EmptyWidgetSettings ofEmptyWidget(BuildContext context) =>
+      _CCLUiSettingsProvider.ofEmptyWidget(context);
 }
