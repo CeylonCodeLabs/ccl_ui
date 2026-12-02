@@ -142,13 +142,18 @@ class _CCLUiSettingsProvider extends InheritedWidget {
   /// Returns `null` if no `CCLUiConfigurator` is found or if the settings
   /// do not contain `emptyWidgetSettings`.
   static EmptyWidgetSettings? maybeOfEmptyWidget(BuildContext context) =>
-      _CCLUiSettingsProvider.maybeOfEmptyWidget(context);
+      maybeOfGeneral(context)?.emptyWidgetSettings;
 
   /// Retrieves the [EmptyWidgetSettings] from the nearest ancestor
   /// `CCLUiConfigurator`.
   ///
   /// Throws a [FlutterError] if no `CCLUiConfigurator` is found or if the
   /// settings do not contain `emptyWidgetSettings`.
-  static EmptyWidgetSettings ofEmptyWidget(BuildContext context) =>
-      _CCLUiSettingsProvider.ofEmptyWidget(context);
+  static EmptyWidgetSettings ofEmptyWidget(BuildContext context) {
+    final settings = maybeOfEmptyWidget(context);
+    if (settings == null) {
+      throw FlutterError('No EmptyWidgetSettings found in CCLUiConfigurator');
+    }
+    return settings;
+  }
 }

@@ -91,4 +91,28 @@ class BackgroundProgressSettings {
       backgroundBlurFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is BackgroundProgressSettings &&
+          runtimeType == other.runtimeType &&
+          messageStyle == other.messageStyle &&
+          blurBackground == other.blurBackground &&
+          progressIndicator == other.progressIndicator &&
+          isChildVisibleWhileBusy == other.isChildVisibleWhileBusy &&
+          backgroundColor == other.backgroundColor &&
+          backgroundGradient == other.backgroundGradient &&
+          backgroundBlurFilter == other.backgroundBlurFilter;
+
+  @override
+  int get hashCode => Object.hash(
+        messageStyle,
+        blurBackground,
+        progressIndicator,
+        isChildVisibleWhileBusy,
+        backgroundColor,
+        backgroundGradient,
+        backgroundBlurFilter,
+      );
 }

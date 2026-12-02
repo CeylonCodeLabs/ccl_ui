@@ -116,34 +116,19 @@ class CCLUiConfigurator extends StatelessWidget {
           BuildContext context) =>
       _CCLUiSettingsProvider.ofBackgroundProgress(context);
 
-  /// Retrieves the [EmptyWidgetSettings] from the nearest
-  /// [_CCLUiSettingsProvider] ancestor in the widget tree.
+  /// Retrieves the [EmptyWidgetSettings] from the nearest ancestor
+  /// `CCLUiConfigurator`.
   ///
-  /// Returns `null` if no [_CCLUiSettingsProvider] is found or if
-  /// `emptyWidgetSettings` is null on the settings object.
-  static EmptyWidgetSettings? maybeOfEmptyWidget(BuildContext context) {
-    return _CCLUiSettingsProvider.maybeOfGeneral(context)?.emptyWidgetSettings;
-  }
+  /// Returns `null` if no `CCLUiConfigurator` is found or if the settings
+  /// do not contain `emptyWidgetSettings`.
+  static EmptyWidgetSettings? maybeOfEmptyWidget(BuildContext context) =>
+      _CCLUiSettingsProvider.maybeOfEmptyWidget(context);
 
-  /// Retrieves the [EmptyWidgetSettings] from the nearest
-  /// [_CCLUiSettingsProvider] ancestor in the widget tree.
+  /// Retrieves the [EmptyWidgetSettings] from the nearest ancestor
+  /// `CCLUiConfigurator`.
   ///
-  /// Throws a [FlutterError] if no [_CCLUiSettingsProvider] is found or if
-  /// `emptyWidgetSettings` is null on the settings object.
-  static EmptyWidgetSettings ofEmptyWidget(BuildContext context) {
-    final settings = maybeOfEmptyWidget(context);
-    if (settings == null) {
-      throw FlutterError(
-        'CCLUiConfigurator.ofEmptyWidget() called with a context that does not contain a CCLUiConfigurator or the settings do not contain emptyWidgetSettings.\n'
-        'No CCLUiConfigurator ancestor could be found starting from the context that was passed to CCLUiConfigurator.ofEmptyWidget().\n'
-        'The context used was: $context',
-      );
-    }
-    return settings;
-  }
-
-  @override
-  bool updateShouldNotify(_CCLUiSettingsProvider oldWidget) {
-    return settings != oldWidget.settings;
-  }
+  /// Throws a [FlutterError] if no `CCLUiConfigurator` is found or if the
+  /// settings do not contain `emptyWidgetSettings`.
+  static EmptyWidgetSettings ofEmptyWidget(BuildContext context) =>
+      _CCLUiSettingsProvider.ofEmptyWidget(context);
 }

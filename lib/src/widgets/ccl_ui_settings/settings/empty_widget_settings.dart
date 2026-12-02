@@ -105,4 +105,24 @@ class EmptyWidgetSettings {
       message: 'Data not found!',
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is EmptyWidgetSettings &&
+          runtimeType == other.runtimeType &&
+          emptyGraphic == other.emptyGraphic &&
+          title == other.title &&
+          titleStyle == other.titleStyle &&
+          message == other.message &&
+          messageStyle == other.messageStyle;
+
+  @override
+  int get hashCode => Object.hash(
+        emptyGraphic,
+        title,
+        titleStyle,
+        message,
+        messageStyle,
+      );
 }

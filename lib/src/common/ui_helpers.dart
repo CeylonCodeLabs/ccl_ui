@@ -163,23 +163,20 @@ double getResponsiveFontSize(BuildContext context,
 /// Gets a fraction of the screen width based on the specified [fraction], [offsetBy], and [max] values.
 double getScreenWidthFraction(BuildContext context,
         {double fraction = 1.0, double offsetBy = 0, double max = 3000}) =>
-    min((context.sw - offsetBy) / fraction, max);
+    min((context.sw - offsetBy) * fraction, max);
 
 /// Gets a fraction of the screen height based on the specified [fraction], [offsetBy], and [max] values.
 double getScreenHeightFraction(BuildContext context,
         {double fraction = 1.0, double offsetBy = 0, double max = 3000}) =>
-    min((context.sh - offsetBy) / fraction, max);
+    min((context.sh - offsetBy) * fraction, max);
 
 /// Gets the expanded height of the FlexibleSpaceBar based on the current screen
 /// type and the specified [mobile] and [tablet] values.
 double flexibleSpaceBarExpandedHeight(BuildContext context,
-        {int mobile = 5, int tablet = 4}) =>
-    screenHeightFraction(context,
-        dividedBy: getValueForScreenType(
-          context: context,
-          mobile: mobile,
-          tablet: tablet,
-        ));
+    {int mobile = 5, int tablet = 4}) {
+  final divisor = context.sw >= 600 ? tablet : mobile;
+  return screenHeightFraction(context, dividedBy: divisor);
+}
 
 /// Calculates the horizontal padding for the title based on the scroll controller
 /// and the expanded height.

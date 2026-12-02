@@ -12,19 +12,7 @@ dependencies:
     sdk: flutter
   ccl_core: '>=0.6.5 <1.0.0'
   ccl_services: '>=0.4.1 <1.0.0'
-  responsive_builder: '>=0.7.0 <1.0.0'
   stacked: '>=3.4.2 <4.0.0'
-
-## for development only
-#dependencies:
-#  flutter:
-#    sdk: flutter
-#  ccl_core:
-#    path: '../ccl_core'
-#  ccl_services:
-#    path: '../ccl_services'
-#  responsive_builder: '>=0.7.0 <1.0.0'
-#  stacked: '>=3.4.2 <4.0.0'
 
 dev_dependencies:
   flutter_test:

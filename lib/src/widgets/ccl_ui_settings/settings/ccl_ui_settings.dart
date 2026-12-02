@@ -41,4 +41,15 @@ class CCLUiSettings {
       BackgroundProgressSettings.defaultSettings(context),
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CCLUiSettings &&
+          runtimeType == other.runtimeType &&
+          generalSettings == other.generalSettings &&
+          backgroundProgressSettings == other.backgroundProgressSettings;
+
+  @override
+  int get hashCode => Object.hash(generalSettings, backgroundProgressSettings);
 }

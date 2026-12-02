@@ -101,4 +101,22 @@ class GeneralSettings {
       emptyWidgetSettings: EmptyWidgetSettings.defaultSettings(context),
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is GeneralSettings &&
+          runtimeType == other.runtimeType &&
+          progressIndicator == other.progressIndicator &&
+          errorTitleStyle == other.errorTitleStyle &&
+          errorMessageStyle == other.errorMessageStyle &&
+          emptyWidgetSettings == other.emptyWidgetSettings;
+
+  @override
+  int get hashCode => Object.hash(
+        progressIndicator,
+        errorTitleStyle,
+        errorMessageStyle,
+        emptyWidgetSettings,
+      );
 }
